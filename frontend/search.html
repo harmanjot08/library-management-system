@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LibraX — Search & Reports</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"></div>
+    <div class="logo-text"><span class="logo-name">LibraX</span><span class="logo-sub">Management System</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-item"><span class="nav-icon"></span><span>Dashboard</span></a></li>
+    <li><a href="books.html" class="nav-item"><span class="nav-icon"></span><span>Books</span></a></li>
+    <li><a href="members.html" class="nav-item"><span class="nav-icon"></span><span>Members</span></a></li>
+    <li><a href="issue-return.html" class="nav-item"><span class="nav-icon"></span><span>Issue / Return</span></a></li>
+    <li><a href="fines.html" class="nav-item"><span class="nav-icon"></span><span>Fines</span></a></li>
+    <li><a href="search.html" class="nav-item active"><span class="nav-icon"></span><span>Search</span></a></li>
+  </ul>
+  <div class="sidebar-footer">
+    <div class="admin-badge">
+      <div class="admin-avatar">A</div>
+      <div><div class="admin-name">Admin</div><div class="admin-role">Project Lead</div></div>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <div class="page-title">
+        <h1>Search &amp; Reports</h1>
+        <p>Find books instantly · View member history · Generate reports</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- SEARCH BOX -->
+  <div class="card search-hero-card">
+    <div class="search-hero">
+      <h2>Search the Library</h2>
+      <p>Search across book titles, authors, and categories simultaneously</p>
+      <div class="search-bar-big">
+        <span class="search-icon-big"></span>
+        <input type="text" id="globalSearch" placeholder="e.g. Python, Algorithms, Silberschatz..." oninput="globalSearchBooks()" />
+        <button class="btn-primary" onclick="globalSearchBooks()">Search</button>
+      </div>
+    </div>
+    <div id="searchResults" class="search-results" style="display:none"></div>
+  </div>
+
+  <!-- MEMBER HISTORY -->
+  <div class="card">
+    <div class="card-header">
+      <h2>Member Issue History</h2>
+    </div>
+    <div class="history-row">
+      <select id="hist_member" class="hist-select">
+        <option value="">— Select a member —</option>
+      </select>
+      <button class="btn-primary" onclick="loadHistory()">Load History</button>
+    </div>
+    <div id="historyResults" style="display:none;margin-top:1.2rem">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Issue ID</th>
+            <th>Book Title</th>
+            <th>Issue Date</th>
+            <th>Due Date</th>
+            <th>Return Date</th>
+            <th>Fine</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+    <div id="historyEmpty" style="display:none;padding:2rem;text-align:center;color:var(--text-muted)">
+      No history found for this member.
+    </div>
+  </div>
+
+  <!-- LIBRARY REPORT -->
+  <div class="card">
+    <div class="card-header">
+      <h2>Library Summary Report</h2>
+      <button class="btn-secondary" onclick="generateReport()">↻ Refresh</button>
+    </div>
+    <div class="report-grid" id="reportGrid">
+      <div class="report-item">
+        <div class="rep-icon"></div>
+        <div class="rep-val" id="rep_books">—</div>
+        <div class="rep-label">Total Books</div>
+      </div>
+      <div class="report-item">
+        <div class="rep-icon"></div>
+        <div class="rep-val" id="rep_members">—</div>
+        <div class="rep-label">Total Members</div>
+      </div>
+      <div class="report-item">
+        <div class="rep-icon"></div>
+        <div class="rep-val" id="rep_active">—</div>
+        <div class="rep-label">Active Issues</div>
+      </div>
+      <div class="report-item danger-rep">
+        <div class="rep-icon"></div>
+        <div class="rep-val" id="rep_overdue">—</div>
+        <div class="rep-label">Overdue Issues</div>
+      </div>
+      <div class="report-item">
+        <div class="rep-icon"></div>
+        <div class="rep-val" id="rep_fines">—</div>
+        <div class="rep-label">Total Fines (₹)</div>
+      </div>
+      <div class="report-item">
+        <div class="rep-icon"></div>
+        <div class="rep-val" id="rep_avail">—</div>
+        <div class="rep-label">Books Available</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

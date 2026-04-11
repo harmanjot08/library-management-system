@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LibraX — Library Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- SIDEBAR NAV -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"></div>
+    <div class="logo-text">
+      <span class="logo-name">LibraX</span>
+      <span class="logo-sub">Management System</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-item active"><span class="nav-icon"></span><span>Dashboard</span></a></li>
+    <li><a href="books.html" class="nav-item"><span class="nav-icon"></span><span>Books</span></a></li>
+    <li><a href="members.html" class="nav-item"><span class="nav-icon"></span><span>Members</span></a></li>
+    <li><a href="issue-return.html" class="nav-item"><span class="nav-icon"></span><span>Issue / Return</span></a></li>
+    <li><a href="fines.html" class="nav-item"><span class="nav-icon"></span><span>Fines</span></a></li>
+    <li><a href="search.html" class="nav-item"><span class="nav-icon"></span><span>Search</span></a></li>
+  </ul>
+  <div class="sidebar-footer">
+    <div class="admin-badge">
+      <div class="admin-avatar">A</div>
+      <div>
+        <div class="admin-name">Admin</div>
+        <div class="admin-role">Project Lead</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <div class="page-title">
+        <h1>Dashboard</h1>
+        <p>Overview of library activity</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="date-chip" id="currentDate"></div>
+    </div>
+  </header>
+
+  <!-- STATS GRID -->
+  <section class="stats-grid">
+    <div class="stat-card" style="--accent:#2D6A4F">
+      <div class="stat-top">
+        <div class="stat-icon" style="background:#2D6A4F22"></div>
+        <span class="stat-trend"></span>
+      </div>
+      <div class="stat-value">0</div>
+      <div class="stat-label">Total Books</div>
+      <div class="stat-bar"><div class="stat-fill" style="width:82%;background:#2D6A4F"></div></div>
+    </div>
+    <div class="stat-card" style="--accent:#1A2550">
+      <div class="stat-top">
+        <div class="stat-icon" style="background:#1A255022"></div>
+        <span class="stat-trend up"></span>
+      </div>
+      <div class="stat-value">0</div>
+      <div class="stat-label">Registered Members</div>
+      <div class="stat-bar"><div class="stat-fill" style="width:67%;background:#1A2550"></div></div>
+    </div>
+    <div class="stat-card" style="--accent:#C17D11">
+      <div class="stat-top">
+        <div class="stat-icon" style="background:#C17D1122"></div>
+        <span class="stat-trend"></span>
+      </div>
+      <div class="stat-value">0</div>
+      <div class="stat-label">Books Issued</div>
+      <div class="stat-bar"><div class="stat-fill" style="width:38%;background:#C17D11"></div></div>
+    </div>
+    <div class="stat-card" style="--accent:#C0392B">
+      <div class="stat-top">
+        <div class="stat-icon" style="background:#C0392B22"></div>
+        <span class="stat-trend down"></span>
+      </div>
+      <div class="stat-value">0</div>
+      <div class="stat-label">Overdue Books</div>
+      <div class="stat-bar"><div class="stat-fill" style="width:18%;background:#C0392B"></div></div>
+    </div>
+  </section>
+
+  <!-- LOWER GRID -->
+  <div class="lower-grid">
+
+    <!-- RECENT ACTIVITY -->
+    <section class="card activity-card">
+      <div class="card-header">
+        <h2>Recent Activity</h2>
+        <a href="issue-return.html" class="view-all">View All →</a>
+      </div>
+      <ul class="activity-list" id="activityList">
+        <li style="padding:20px;color:var(--text-muted)">No recent activity</li>
+      </ul>
+    </section>
+
+    <!-- QUICK ACTIONS -->
+    <section class="card quick-card">
+      <div class="card-header">
+        <h2>Quick Actions</h2>
+      </div>
+      <div class="quick-grid">
+        <a href="books.html" class="quick-btn" style="--qc:#2D6A4F">
+          <span class="quick-icon"></span>
+          <span>Add Book</span>
+        </a>
+        <a href="members.html" class="quick-btn" style="--qc:#1A2550">
+          <span class="quick-icon"></span>
+          <span>Add Member</span>
+        </a>
+        <a href="issue-return.html" class="quick-btn" style="--qc:#C17D11">
+          <span class="quick-icon"></span>
+          <span>Issue Book</span>
+        </a>
+        <a href="issue-return.html" class="quick-btn" style="--qc:#1565C0">
+          <span class="quick-icon"></span>
+          <span>Return Book</span>
+        </a>
+        <a href="fines.html" class="quick-btn" style="--qc:#C0392B">
+          <span class="quick-icon"></span>
+          <span>Collect Fine</span>
+        </a>
+        <a href="search.html" class="quick-btn" style="--qc:#6A0572">
+          <span class="quick-icon"></span>
+          <span>Search Books</span>
+        </a>
+      </div>
+
+      <!-- FINE SUMMARY -->
+      <div class="fine-summary">
+        <div class="fine-label">Total Outstanding Fines</div>
+        <div class="fine-amount" id="fineAmount">₹ 0.00</div>
+        <div class="fine-sub" id="fineSub">Across 0 overdue members</div>
+      </div>
+    </section>
+
+    <!-- TOP BOOKS -->
+    <section class="card books-mini-card">
+      <div class="card-header">
+        <h2>Most Borrowed</h2>
+        <a href="books.html" class="view-all">View All →</a>
+      </div>
+      <ul class="books-mini-list" id="topBooksList">
+        <li style="padding:20px;color:var(--text-muted)">No data available</li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
