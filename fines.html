@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LibraX — Fines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">📚</div>
+    <div class="logo-text"><span class="logo-name">LibraX</span><span class="logo-sub">Management System</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-item"><span class="nav-icon">⊞</span><span>Dashboard</span></a></li>
+    <li><a href="books.html" class="nav-item"><span class="nav-icon">📖</span><span>Books</span></a></li>
+    <li><a href="members.html" class="nav-item"><span class="nav-icon">👥</span><span>Members</span></a></li>
+    <li><a href="issue-return.html" class="nav-item"><span class="nav-icon">🔄</span><span>Issue / Return</span></a></li>
+    <li><a href="fines.html" class="nav-item active"><span class="nav-icon">💰</span><span>Fines</span></a></li>
+    <li><a href="search.html" class="nav-item"><span class="nav-icon">🔍</span><span>Search</span></a></li>
+  </ul>
+  <div class="sidebar-footer">
+    <div class="admin-badge">
+      <div class="admin-avatar">A</div>
+      <div><div class="admin-name">Admin</div><div class="admin-role">Project Lead</div></div>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <div class="page-title">
+        <h1>Fine Management</h1>
+        <p>Track and collect overdue fines — ₹2 per day after due date</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- FINE STATS -->
+  <section class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="stat-card" style="--accent:#C0392B">
+      <div class="stat-top">
+        <div class="stat-icon" style="background:#C0392B22">⚠️</div>
+        <span class="stat-trend down">Overdue</span>
+      </div>
+      <div class="stat-value">7</div>
+      <div class="stat-label">Books Overdue</div>
+    </div>
+    <div class="stat-card" style="--accent:#C17D11">
+      <div class="stat-top">
+        <div class="stat-icon" style="background:#C17D1122">💰</div>
+        <span class="stat-trend down">Outstanding</span>
+      </div>
+      <div class="stat-value">₹184</div>
+      <div class="stat-label">Total Fines Due</div>
+    </div>
+    <div class="stat-card" style="--accent:#2D6A4F">
+      <div class="stat-top">
+        <div class="stat-icon" style="background:#2D6A4F22">✅</div>
+        <span class="stat-trend up">Collected</span>
+      </div>
+      <div class="stat-value">₹320</div>
+      <div class="stat-label">Fines Collected (Total)</div>
+    </div>
+  </section>
+
+  <!-- FINE CALCULATOR -->
+  <div class="card fine-calc-card">
+    <div class="card-header">
+      <h2>Fine Calculator</h2>
+      <p style="color:var(--text-muted);font-size:0.85rem">Enter an Issue ID to preview the current fine</p>
+    </div>
+    <div class="calc-row">
+      <input type="number" id="calc_issue_id" placeholder="Enter Issue ID" min="1" class="calc-input"/>
+      <button class="btn-primary" onclick="calcFine()">Calculate Fine</button>
+    </div>
+    <div class="calc-result" id="calcResult" style="display:none">
+      <div class="calc-detail">
+        <div class="calc-item"><span>Issue ID</span><strong id="cr_id"></strong></div>
+        <div class="calc-item"><span>Book</span><strong id="cr_book"></strong></div>
+        <div class="calc-item"><span>Member</span><strong id="cr_member"></strong></div>
+        <div class="calc-item"><span>Due Date</span><strong id="cr_due"></strong></div>
+        <div class="calc-item"><span>Days Overdue</span><strong id="cr_days"></strong></div>
+        <div class="calc-item highlight"><span>Fine Amount</span><strong id="cr_fine" class="fine-big"></strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERDUE TABLE -->
+  <div class="card table-card">
+    <div class="card-header">
+      <h2>All Overdue Issues</h2>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Issue ID</th>
+          <th>Book Title</th>
+          <th>Member</th>
+          <th>Due Date</th>
+          <th>Days Overdue</th>
+          <th>Fine Amount</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="finesBody"></tbody>
+    </table>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

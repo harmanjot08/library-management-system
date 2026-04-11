@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LibraX — Issue / Return</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">📚</div>
+    <div class="logo-text"><span class="logo-name">LibraX</span><span class="logo-sub">Management System</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-item"><span class="nav-icon">⊞</span><span>Dashboard</span></a></li>
+    <li><a href="books.html" class="nav-item"><span class="nav-icon">📖</span><span>Books</span></a></li>
+    <li><a href="members.html" class="nav-item"><span class="nav-icon">👥</span><span>Members</span></a></li>
+    <li><a href="issue-return.html" class="nav-item active"><span class="nav-icon">🔄</span><span>Issue / Return</span></a></li>
+    <li><a href="fines.html" class="nav-item"><span class="nav-icon">💰</span><span>Fines</span></a></li>
+    <li><a href="search.html" class="nav-item"><span class="nav-icon">🔍</span><span>Search</span></a></li>
+  </ul>
+  <div class="sidebar-footer">
+    <div class="admin-badge">
+      <div class="admin-avatar">A</div>
+      <div><div class="admin-name">Admin</div><div class="admin-role">Project Lead</div></div>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <div class="page-title">
+        <h1>Issue &amp; Return</h1>
+        <p>Manage book borrowing — issue, return, and track due dates</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- TWO PANELS SIDE BY SIDE -->
+  <div class="ir-panels">
+
+    <!-- ISSUE PANEL -->
+    <div class="card ir-panel">
+      <div class="ir-panel-header issue-header">
+        <span class="ir-icon">📤</span>
+        <div>
+          <h2>Issue a Book</h2>
+          <p>Loan period: 14 days · Fine: ₹2/day overdue</p>
+        </div>
+      </div>
+      <form class="ir-form" onsubmit="issueBook(event)">
+        <div class="form-group">
+          <label>Select Book</label>
+          <select id="issue_book" required>
+            <option value="">— Choose a book —</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Select Member</label>
+          <select id="issue_member" required>
+            <option value="">— Choose a member —</option>
+          </select>
+        </div>
+        <div class="issue-preview" id="issuePreview" style="display:none">
+          <div class="preview-row"><span>Issue Date</span><strong id="prev_issue_date"></strong></div>
+          <div class="preview-row"><span>Due Date</span><strong id="prev_due_date"></strong></div>
+          <div class="preview-row"><span>Loan Period</span><strong>14 Days</strong></div>
+        </div>
+        <button type="submit" class="btn-primary full-width" onclick="showIssuePreview()">Issue Book</button>
+      </form>
+    </div>
+
+    <!-- RETURN PANEL -->
+    <div class="card ir-panel">
+      <div class="ir-panel-header return-header">
+        <span class="ir-icon">📥</span>
+        <div>
+          <h2>Return a Book</h2>
+          <p>Fine auto-calculated if overdue</p>
+        </div>
+      </div>
+      <form class="ir-form" onsubmit="returnBook(event)">
+        <div class="form-group">
+          <label>Issue ID</label>
+          <input type="number" id="return_issue_id" placeholder="Enter Issue ID" min="1" required/>
+        </div>
+        <div class="return-preview" id="returnPreview" style="display:none">
+          <div class="preview-row"><span>Book</span><strong id="ret_book"></strong></div>
+          <div class="preview-row"><span>Member</span><strong id="ret_member"></strong></div>
+          <div class="preview-row"><span>Due Date</span><strong id="ret_due"></strong></div>
+          <div class="preview-row fine-row"><span>Fine</span><strong id="ret_fine" class="fine-val"></strong></div>
+        </div>
+        <div class="ir-btn-row">
+          <button type="button" class="btn-secondary" onclick="previewReturn()">Preview Fine</button>
+          <button type="submit" class="btn-primary">Confirm Return</button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- ACTIVE ISSUES TABLE -->
+  <div class="card table-card">
+    <div class="card-header">
+      <h2>Active Issues</h2>
+      <div class="filter-tabs" style="margin:0">
+        <button class="filter-tab active" onclick="filterIssues('all',this)">All</button>
+        <button class="filter-tab" onclick="filterIssues('issued',this)">Issued</button>
+        <button class="filter-tab" onclick="filterIssues('overdue',this)">Overdue</button>
+        <button class="filter-tab" onclick="filterIssues('returned',this)">Returned</button>
+      </div>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Issue ID</th>
+          <th>Book Title</th>
+          <th>Member</th>
+          <th>Issue Date</th>
+          <th>Due Date</th>
+          <th>Status</th>
+          <th>Fine</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="issuesBody"></tbody>
+    </table>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
